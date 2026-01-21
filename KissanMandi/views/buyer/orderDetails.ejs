@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Order Details — KisanMandi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2d5016;--card:#fff;--bg:#f6fbf6;--muted:#7f8c8d;--radius:12px;--shadow:0 10px 30px rgba(0,0,0,0.06)}
+body{margin:0;padding:22px;background:var(--bg);font-family:Inter;color:var(--green)}
+.container{max-width:900px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:center}
+.back-btn{background:var(--green);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none}
+.card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);margin-top:14px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0f6f0}
+.row:last-child{border-bottom:none}
+.k{color:var(--muted)}
+.v{font-weight:800}
+.items{margin-top:12px;border-radius:10px;overflow:hidden}
+.item{display:flex;justify-content:space-between;padding:12px;background:#fbfff9;border-bottom:1px solid #eef6ee}
+.item .left{display:flex;gap:12px;align-items:center}
+.badge{padding:6px 8px;border-radius:8px;font-weight:700}
+.badge.placed{background:rgba(52,152,219,0.06);color:#2a6fa0}
+.badge.delivered{background:rgba(39,174,96,0.08);color:#239a4a}
+@media(max-width:720px){.row{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1 style="margin:0">Order Details</h1>
+      <div style="color:var(--muted)">Invoice & tracking</div>
+    </div>
+    <div><a class="back-btn" href="/buyer/orders">⬅ Back to Orders</a></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><div class="k">Order</div><div class="v">#<%= order && order._id ? order._id : '—' %></div></div>
+      <div><div class="k">Placed</div><div class="v"><%= order && order.createdAt ? new Date(order.createdAt).toLocaleString() : '—' %></div></div>
+      <div><div class="k">Status</div>
+        <div class="v"><span class="badge <%= order && order.status === 'delivered' ? 'delivered' : 'placed' %>"><%= order && order.status ? order.status.toUpperCase() : 'PLACED' %></span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div><div class="k">Buyer</div><div class="v"><%= order && order.buyer && order.buyer.name ? order.buyer.name : '—' %></div></div>
+      <div><div class="k">Farmer</div><div class="v"><%= order && order.farmer && order.farmer.name ? order.farmer.name : '—' %></div></div>
+      <div><div class="k">Total</div><div class="v">₹<%= order && order.totalPrice ? Number(order.totalPrice).toLocaleString('en-IN') : '0' %></div></div>
+    </div>
+
+    <div style="margin-top:10px" class="section">
+      <div style="font-weight:800">Items</div>
+      <div class="items">
+        <% if (!order || !order.items || order.items.length === 0) { %>
+          <div style="padding:12px;color:var(--muted)">No items found.</div>
+        <% } else { %>
+          <% order.items.forEach(it => { %>
+            <div class="item">
+              <div class="left">
+                <div style="width:52px;height:52px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center">🌾</div>
+                <div>
+                  <div style="font-weight:800"><%= it.name %></div>
+                  <div style="color:var(--muted);font-size:13px"><%= it.quantity %> kg • ₹<%= it.price %> per unit</div>
+                </div>
+              </div>
+
+              <div style="text-align:right">
+                <div style="font-weight:900">₹<%= (it.quantity * it.price) ? Number(it.quantity * it.price).toLocaleString('en-IN') : '0' %></div>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:12px">
+      <a class="btn" href="/buyer/orders">Back</a>
+      <a class="btn" href="/buyer/transactions" style="background:#4a7c59;color:white;text-decoration:none">View Transactions</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

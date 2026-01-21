@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Orders – KisanMandi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --green:#2d5016;
+    --accent:#3498db;
+    --muted:#7f8c8d;
+    --success:#27ae60;
+    --warning:#f4a261;
+    --danger:#e74c3c;
+    --bg:#f6fbf6;
+    --card:#ffffff;
+    --shadow:0 8px 30px rgba(0,0,0,0.06);
+}
+
+body{
+    margin:0;
+    padding:20px;
+    background:var(--bg);
+    font-family:Inter, sans-serif;
+    color:#1f2d1f;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.title{
+    font-size:24px;
+    font-weight:800;
+    color:var(--green);
+}
+
+.back-btn{
+    padding:10px 16px;
+    background:var(--green);
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+}
+
+/* Orders Container */
+.orders-box{
+    background:var(--card);
+    padding:20px;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    background:#f1f7f1;
+    padding:12px;
+    font-size:14px;
+    color:var(--green);
+    border-bottom:2px solid #e4efe4;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eef1ee;
+    font-size:14px;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:700;
+    display:inline-block;
+}
+
+.placed{ background:rgba(52,152,219,0.12); color:var(--accent); }
+.processing{ background:rgba(155,89,182,0.12); color:#8e44ad; }
+.shipped{ background:rgba(243,156,18,0.15); color:var(--warning); }
+.delivered{ background:rgba(39,174,96,0.15); color:var(--success); }
+.cancelled{ background:rgba(231,76,60,0.15); color:var(--danger); }
+
+.amount{
+    font-weight:800;
+    color:var(--success);
+}
+
+.empty{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--muted);
+    font-size:17px;
+}
+
+/* Cancel button */
+.cancel-btn{
+    background:var(--danger);
+    color:#fff;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:13px;
+}
+.cancel-btn:hover{
+    background:#c0392b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+    <div class="title">My Orders</div>
+    <a href="/buyer/dashboard" class="back-btn">⬅ Back</a>
+</div>
+
+<div class="orders-box">
+
+<% if (!orders || orders.length === 0) { %>
+
+    <div class="empty">
+        <i class="fas fa-box-open" style="font-size:40px;margin-bottom:12px;"></i><br>
+        No orders yet. Start shopping!
+    </div>
+
+<% } else { %>
+
+<table>
+    <thead>
+        <tr>
+            <th>Crop</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Ordered On</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    <% orders.forEach(o => { %>
+        <tr>
+            <td>
+                <strong><%= o.crop ? o.crop.name : "Unknown Crop" %></strong><br>
+                <span style="color:var(--muted)">
+                    <%= o.crop && o.crop.location ? o.crop.location : "" %>
+                </span>
+            </td>
+
+            <td><%= o.quantity %> kg</td>
+
+            <td class="amount">
+                ₹ <%= Number(o.totalPrice).toLocaleString("en-IN") %>
+            </td>
+
+            <td><%= new Date(o.createdAt).toLocaleDateString() %></td>
+
+            <td>
+                <span class="status <%= o.status %>">
+                    <%= o.status.charAt(0).toUpperCase() + o.status.slice(1) %>
+                </span>
+            </td>
+
+            <td>
+                <% if (["placed", "processing", "shipped"].includes(o.status)) { %>
+                    <form
+                      action="/buyer/orders/<%= o._id %>/cancel"
+                      method="POST"
+                      onsubmit="return confirm('Are you sure you want to cancel this order?')">
+                        <button type="submit" class="cancel-btn">
+                            Cancel
+                        </button>
+                    </form>
+                <% } else { %>
+                    —
+                <% } %>
+            </td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+
+<% } %>
+
+</div>
+
+</body>
+</html>

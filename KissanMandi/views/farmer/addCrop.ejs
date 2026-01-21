@@ -1,0 +1,254 @@
+<!-- views/farmer/addCrop.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Add Crop — KisanMandi</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --primary:#2d5016;
+      --accent:#4a7c59;
+      --muted:#7b8a78;
+      --card:#fff;
+      --bg:#f3f7f0;
+      --danger:#e74c3c;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg),#eef6ee);
+      color:var(--primary);
+      padding:28px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .wrap{
+      max-width:880px;
+      margin:0 auto;
+    }
+    .back-btn{
+      display:inline-block;
+      text-decoration:none;
+      color:#fff;
+      background:var(--primary);
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      margin-bottom:18px;
+      box-shadow:0 6px 18px rgba(45,80,22,0.12);
+    }
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 12px 40px rgba(14,30,12,0.06);
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+    .left h1{
+      margin:0 0 8px 0;
+      font-size:20px;
+    }
+    .left p{margin:0 0 18px 0;color:var(--muted)}
+    label{
+      display:block;
+      font-weight:600;
+      margin-bottom:6px;
+      color:var(--primary);
+    }
+    .field{
+      margin-bottom:12px;
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6ece3;
+      background:#fbfdfb;
+      font-size:14px;
+    }
+    textarea{min-height:90px;resize:vertical}
+    .actions{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:12px 18px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow:0 8px 20px rgba(74,124,89,0.12);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--primary);
+      border:1px solid #e6ece3;
+      font-weight:600;
+    }
+    .right{
+      background:linear-gradient(180deg,#fbfff9,#f7fff6);
+      border-radius:12px;
+      padding:14px;
+      border:1px solid #e8f1e6;
+      text-align:center;
+    }
+    .preview{
+      width:100%;
+      height:200px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#f7f7f7,#fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#9aa79e;
+      font-weight:600;
+      margin-bottom:10px;
+      overflow:hidden;
+    }
+    .small{
+      font-size:13px;color:var(--muted)
+    }
+    .field-inline{
+      display:flex;
+      gap:8px;
+    }
+    .field-inline .half{flex:1}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr; padding:16px}
+      .right{order:-1}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="/farmer/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+    <form class="card" action="/farmer/crops/add" method="POST" enctype="multipart/form-data" novalidate>
+      <div class="left">
+        <h1>Add New Crop</h1>
+        <p>Quickly add a crop listing. Buyers will see active crops in marketplace.</p>
+
+        <div class="field">
+          <label for="name">Crop Name *</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Wheat" required />
+        </div>
+
+        <div class="field field-inline">
+          <div class="half">
+            <label for="price">Price (₹ per kg) *</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" placeholder="2000" required />
+          </div>
+          <div class="half">
+            <label for="quantity">Quantity (kg)</label>
+            <input id="quantity" name="quantity" type="number" min="0" step="1" placeholder="500" />
+          </div>
+        </div>
+
+        <div class="field field-inline">
+          <div class="half">
+            <label for="grade">Grade</label>
+            <input id="grade" name="grade" type="text" placeholder="A / B / C" />
+          </div>
+          <div class="half">
+            <label for="location">Location</label>
+            <input id="location" name="location" type="text" placeholder="e.g. Ludhiana, Punjab" />
+          </div>
+        </div>
+
+        <div class="field field-inline">
+          <div class="half">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+              <option value="">Select category</option>
+              <option value="vegetables">Vegetables</option>
+              <option value="grains">Grains</option>
+              <option value="fruits">Fruits</option>
+              <option value="organic">Organic</option>
+              <option value="others">Others</option>
+            </select>
+          </div>
+          <div class="half">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="image">Crop Image</label>
+          <input id="image" name="image" type="file" accept="image/*" />
+          <div class="note">Optional. Max recommended size 2MB. Will be stored as base64 for demo purpose.</div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Add Crop</button>
+          <a href="/farmer/crops" class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">View My Crops</a>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div class="preview" id="preview">No image selected</div>
+        <div class="small">Image preview — shows uploaded file here before submit.</div>
+        <div style="height:12px"></div>
+        <div class="small"><strong>Tip:</strong> Fill the required fields (name, price, category) for quick publishing.</div>
+      </aside>
+    </form>
+  </div>
+
+  <script>
+    (function(){
+      const input = document.getElementById('image');
+      const preview = document.getElementById('preview');
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+          preview.textContent = 'No image selected';
+          preview.style.backgroundImage = '';
+          return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+          preview.textContent = 'Only image files allowed';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          preview.style.backgroundImage = `url(${evt.target.result})`;
+          preview.style.backgroundSize = 'cover';
+          preview.style.backgroundPosition = 'center';
+          preview.textContent = '';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // basic client side validation on submit
+      document.querySelector('form').addEventListener('submit', function(e){
+        const name = document.getElementById('name').value.trim();
+        const price = document.getElementById('price').value;
+        const category = document.getElementById('category').value;
+
+        if (!name || !price || !category) {
+          e.preventDefault();
+          alert('Please fill required fields: Name, Price and Category.');
+          return false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

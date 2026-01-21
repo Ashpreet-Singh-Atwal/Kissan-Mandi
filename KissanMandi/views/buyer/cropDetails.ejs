@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crop Details - KisanMandi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root{
+        --green:#2d5016;
+        --accent:#3498db;
+        --muted:#7f8c8d;
+        --success:#27ae60;
+        --bg:#f4faf3;
+        --card:#fff;
+        --shadow:0 8px 30px rgba(0,0,0,0.06);
+    }
+
+    body{
+        margin:0;
+        padding:20px;
+        background:var(--bg);
+        font-family:Inter, sans-serif;
+        color:#1f2d1f;
+    }
+
+    .top{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        margin-bottom:25px;
+    }
+
+    .title{
+        font-size:22px;
+        font-weight:700;
+        color:var(--green);
+    }
+
+    .back-btn{
+        padding:10px 16px;
+        background:var(--green);
+        color:#fff;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:600;
+    }
+
+    .container{
+        display:flex;
+        gap:30px;
+        flex-wrap:wrap;
+    }
+
+    .left{
+        flex:1;
+        min-width:300px;
+    }
+
+    .img-box{
+        background:#f2f2f2;
+        height:320px;
+        border-radius:12px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:80px;
+        overflow:hidden;
+    }
+
+    .img-box img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+
+    .right{
+        flex:1;
+        min-width:300px;
+        background:var(--card);
+        padding:20px;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+    }
+
+    .name{
+        font-size:26px;
+        font-weight:800;
+        margin-bottom:6px;
+    }
+
+    .location{
+        font-size:14px;
+        color:var(--muted);
+        margin-bottom:10px;
+    }
+
+    .price{
+        font-size:22px;
+        font-weight:800;
+        color:var(--success);
+        margin:10px 0;
+    }
+
+    .details{
+        margin-top:15px;
+        line-height:1.6;
+    }
+
+    .details div{
+        margin-bottom:6px;
+    }
+
+    .actions{
+        margin-top:25px;
+        display:flex;
+        gap:10px;
+    }
+
+    .btn{
+        flex:1;
+        padding:12px;
+        border-radius:8px;
+        border:none;
+        cursor:pointer;
+        font-weight:700;
+        color:#fff;
+    }
+
+    .buy-btn{ background:var(--accent); }
+    .fav-btn{ background:#e74c3c; }
+
+</style>
+</head>
+
+<body>
+
+<div class="top">
+    <div class="title">Crop Details</div>
+    <a href="/buyer/browse" class="back-btn">⬅ Back</a>
+</div>
+
+<div class="container">
+
+    <div class="left">
+        <div class="img-box">
+            <% if (crop.image) { %>
+                <img src="<%= crop.image %>" alt="crop img">
+            <% } else { %>
+                🌾
+            <% } %>
+        </div>
+    </div>
+
+    <div class="right">
+
+        <div class="name"><%= crop.name %></div>
+
+        <div class="location">
+            <i class="fas fa-map-marker-alt"></i>
+            <%= crop.location || "Unknown location" %>
+        </div>
+
+        <div class="price">₹ <%= Number(crop.price).toLocaleString("en-IN") %> / quintal</div>
+
+        <div class="details">
+            <div><strong>Category:</strong> <%= crop.category %></div>
+            <div><strong>Grade:</strong> <%= crop.grade || "N/A" %></div>
+            <div><strong>Quantity:</strong> <%= crop.quantity %> kg</div>
+            <div><strong>Status:</strong> <%= crop.status %></div>
+            <div><strong>Farmer:</strong> <%= crop.farmer ? crop.farmer.name : "Unknown" %></div>
+        </div>
+
+        <div class="actions">
+
+            <form method="POST" action="/buyer/cart/add" style="flex:1">
+                <input type="hidden" name="cropId" value="<%= crop._id %>">
+                <button class="btn buy-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </form>
+
+            <form method="POST" action="/buyer/favorites/toggle" style="flex:1">
+                <input type="hidden" name="cropId" value="<%= crop._id %>">
+                <button class="btn fav-btn"><i class="fas fa-heart"></i> Favorite</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

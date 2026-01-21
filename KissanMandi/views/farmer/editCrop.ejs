@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Edit Crop — KisanMandi</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --primary:#2d5016;
+      --accent:#4a7c59;
+      --muted:#7b8a78;
+      --card:#fff;
+      --bg:#f3f7f0;
+      --danger:#e74c3c;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg),#eef6ee);
+      color:var(--primary);
+      padding:28px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .wrap{
+      max-width:880px;
+      margin:0 auto;
+    }
+    .back-btn{
+      display:inline-block;
+      text-decoration:none;
+      color:#fff;
+      background:var(--primary);
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      margin-bottom:18px;
+      box-shadow:0 6px 18px rgba(45,80,22,0.12);
+    }
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 12px 40px rgba(14,30,12,0.06);
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+    .left h1{
+      margin:0 0 8px 0;
+      font-size:20px;
+    }
+    .left p{margin:0 0 18px 0;color:var(--muted)}
+    label{
+      display:block;
+      font-weight:600;
+      margin-bottom:6px;
+      color:var(--primary);
+    }
+    .field{
+      margin-bottom:12px;
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6ece3;
+      background:#fbfdfb;
+      font-size:14px;
+    }
+    textarea{min-height:90px;resize:vertical}
+    .actions{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:12px 18px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow:0 8px 20px rgba(74,124,89,0.12);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--primary);
+      border:1px solid #e6ece3;
+      font-weight:600;
+    }
+    .right{
+      background:linear-gradient(180deg,#fbfff9,#f7fff6);
+      border-radius:12px;
+      padding:14px;
+      border:1px solid #e8f1e6;
+      text-align:center;
+    }
+    .preview{
+      width:100%;
+      height:200px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#f7f7f7,#fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#9aa79e;
+      font-weight:600;
+      margin-bottom:10px;
+      overflow:hidden;
+      background-size:cover;
+      background-position:center;
+    }
+    .small{font-size:13px;color:var(--muted)}
+    .field-inline{
+      display:flex;
+      gap:8px;
+    }
+    .field-inline .half{flex:1}
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr; padding:16px}
+      .right{order:-1}
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <a href="/farmer/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+  <form class="card" action="/farmer/crops/edit/<%= crop._id %>" method="POST" enctype="multipart/form-data" novalidate>
+    <div class="left">
+      <h1>Edit Crop</h1>
+      <p>Modify crop details. Buyers will see updated information instantly.</p>
+
+      <div class="field">
+        <label>Crop Name *</label>
+        <input type="text" name="name" value="<%= crop.name %>" required>
+      </div>
+
+      <div class="field field-inline">
+        <div class="half">
+          <label>Price (₹ per kg) *</label>
+          <input type="number" name="price" value="<%= crop.price %>" required>
+        </div>
+        <div class="half">
+          <label>Quantity (kg)</label>
+          <input type="number" name="quantity" value="<%= crop.quantity %>">
+        </div>
+      </div>
+
+      <div class="field field-inline">
+        <div class="half">
+          <label>Grade</label>
+          <input type="text" name="grade" value="<%= crop.grade %>">
+        </div>
+        <div class="half">
+          <label>Location</label>
+          <input type="text" name="location" value="<%= crop.location %>">
+        </div>
+      </div>
+
+      <div class="field field-inline">
+        <div class="half">
+          <label>Category *</label>
+          <select name="category" required>
+            <option value="vegetables" <%= crop.category==="vegetables" ? "selected" : "" %>>Vegetables</option>
+            <option value="grains" <%= crop.category==="grains" ? "selected" : "" %>>Grains</option>
+            <option value="fruits" <%= crop.category==="fruits" ? "selected" : "" %>>Fruits</option>
+            <option value="organic" <%= crop.category==="organic" ? "selected" : "" %>>Organic</option>
+            <option value="others" <%= crop.category==="others" ? "selected" : "" %>>Others</option>
+          </select>
+        </div>
+        <div class="half">
+          <label>Status</label>
+          <select name="status">
+            <option value="active" <%= crop.status==="active" ? "selected" : "" %>>Active</option>
+            <option value="pending" <%= crop.status==="pending" ? "selected" : "" %>>Pending</option>
+            <option value="sold" <%= crop.status==="sold" ? "selected" : "" %>>Sold</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Upload New Image</label>
+        <input type="file" name="image" accept="image/*">
+        <div class="small">Leave empty if you don’t want to change the image.</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Update Crop</button>
+        <a href="/farmer/crops" class="btn secondary">View My Crops</a>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="preview" id="preview"
+        style="background-image:url('<%= crop.image ? crop.image : '' %>')">
+        <% if (!crop.image) { %>No image selected<% } %>
+      </div>
+
+      <div class="small">Image preview — shows existing or newly selected image.</div>
+    </aside>
+  </form>
+
+</div>
+
+<script>
+  const input = document.querySelector('input[name="image"]');
+  const preview = document.getElementById('preview');
+
+  input.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = evt => {
+      preview.style.backgroundImage = `url(${evt.target.result})`;
+      preview.textContent = '';
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
+
+</body>
+</html>

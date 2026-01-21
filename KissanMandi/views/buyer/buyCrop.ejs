@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buy <%= crop.name %></title>
+  <style>
+    body{font-family:Inter;background:#f6fbf6;padding:30px}
+    .card{max-width:480px;margin:auto;background:#fff;padding:20px;border-radius:12px}
+    input,button{width:100%;padding:10px;margin-top:10px}
+    button{background:#2d5016;color:#fff;border:none}
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Buy <%= crop.name %></h2>
+  <p>Price: ₹<%= crop.price %> per kg</p>
+  <p>Available: <%= crop.quantity %> kg</p>
+
+  <form method="POST">
+    <label>Enter Quantity (kg)</label>
+    <input type="number" name="quantity" min="1" max="<%= crop.quantity %>" required>
+    <button type="submit">Confirm Purchase</button>
+  </form>
+
+  <br>
+  <a href="/buyer/dashboard">⬅ Back</a>
+</div>
+
+</body>
+</html>

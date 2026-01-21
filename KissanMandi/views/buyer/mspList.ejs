@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MSP List — KisanMandi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2d5016;--card:#fff;--bg:#f6fbf6;--muted:#6f7f76;--radius:12px;--shadow:0 10px 30px rgba(0,0,0,0.06)}
+body{margin:0;padding:22px;background:var(--bg);font-family:Inter;color:var(--green)}
+.container{max-width:980px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:center}
+.back-btn{background:var(--green);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none}
+.list{margin-top:18px;background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow)}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px dashed #eef4ee}
+.item:last-child{border-bottom:none}
+.crop{font-weight:800}
+.msp{font-weight:900;color:var(--green)}
+.note{color:var(--muted);font-size:13px}
+@media(max-width:720px){.item{flex-direction:column;align-items:flex-start;gap:8px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1 style="margin:0">Minimum Support Price (MSP)</h1>
+      <div style="color:var(--muted)">Government declared MSP for common crops</div>
+    </div>
+    <div>
+      <a class="back-btn" href="/buyer/dashboard">⬅ Back</a>
+    </div>
+  </div>
+
+  <div class="list">
+    <% if (!mspList || mspList.length === 0) { %>
+      <div style="padding:30px;color:var(--muted)">MSP data not available.</div>
+    <% } else { %>
+      <% mspList.forEach(item => { %>
+        <div class="item">
+          <div>
+            <div class="crop"><%= item.crop %></div>
+            <div class="note"><%= item.region || 'All India' %> · <%= item.year || '' %></div>
+          </div>
+          <div style="text-align:right">
+            <div class="msp">₹ <%= item.msp ? Number(item.msp).toLocaleString('en-IN') : 'NA' %> / quintal</div>
+            <div class="note"><%= item.notes || '' %></div>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+</body>
+</html>
